@@ -73,10 +73,10 @@ mkdir -p "$CCACHE_DIR"
 # ==========================================
 if [ "$ENABLE_KSU" -eq 1 ]; then
     echo "==========================================="
-    echo " [*] Initializing SukiSU Setup (v4.3.0-r1)"
+    echo " [*] Initializing SukiSU Setup (v3.0.0)"
     echo "==========================================="
     echo "[*] Downloading and running SukiSU remote setup script..."
-    curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/v4.3.0-r1/kernel/setup.sh" | bash -s v4.3.0-r1
+    curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/v3.0.0/kernel/setup.sh" | bash -s v3.0.0
     if [ ! -d "drivers/kernelsu" ]; then
         echo "[!] SukiSU driver directory missing - setup failed."
         exit 1
@@ -86,7 +86,7 @@ if [ "$ENABLE_KSU" -eq 1 ]; then
 
     # ------------------------------------------------------------------
     # 4.19 compatibility: MODULE_IMPORT_NS() does not exist before 5.4
-    # (it appeared in 5.4, string form only in 6.13). SukiSU v4.3.0-r1
+    # (it appeared in 5.4, string form only in 6.13). SukiSU v3.0.0
     # emits the unquoted form for every kernel < 6.13, so guard it.
     # ------------------------------------------------------------------
     echo "[*] Patching SukiSU MODULE_IMPORT_NS for pre-5.4 kernels..."
