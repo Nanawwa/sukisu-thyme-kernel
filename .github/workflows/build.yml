@@ -65,7 +65,7 @@ jobs:
           tar -xzf src.tar.gz -C kernel --strip-components=1
           ls kernel | head -40
           cp psyche_defconfig kernel/arch/arm64/configs/psyche_defconfig
-test -f kernel/arch/arm64/configs/psyche_defconfig
+          test -f kernel/arch/arm64/configs/psyche_defconfig
 
       - name: Setup zyc-clang 16 Toolchain
         run: |
