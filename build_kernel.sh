@@ -440,6 +440,22 @@ PYEOF
     grep -n 'LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)' drivers/kernelsu/infra/su_mount_ns.c || true
 fi
 
+    # 4.19: put_task_struct() declared in <linux/sched/task.h>, not pulled in by default
+    echo "[*] Adding put_task_struct include for 4.19..."
+    python3 - <<'PYEOF'
+import io
+p = 'drivers/kernelsu/policy/allowlist.c'
+s = io.open(p, encoding='utf-8').read()
+if 'linux/sched/task.h' not in s:
+    lines = s.split('\n')
+    idx = 0
+    for i, l in enumerate(lines):
+        if l.strip().startswith('#include'):
+            idx = i
+    lines.insert(idx + 1, '#include <linux/sched/task.h>')
+    io.open(p, 'w', encoding='utf-8').write('\n'.join(lines))
+    print('[*] allowlist.c: added sched/task.h')
+PYEOF
 # ==========================================
 # Baseband-guard Setup
 # ==========================================
@@ -555,6 +571,9 @@ build_target() {
 
     echo "[*] Making defconfig: ${DEFCONFIG}..."
     make "${MAKE_OPTS[@]}" "${DEFCONFIG}"
+
+    # tfa98xx codec driver needs generated config.h; not used on psyche
+    scripts/config --file "/.config" -d SND_SOC_TFA98XX -d SND_SOC_TFA98XX_I2C || true
 
     # ----------------------------------------------------
     # Configuration tweaks
